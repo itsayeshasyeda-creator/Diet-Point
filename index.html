@@ -6,165 +6,74 @@
   <style>
     body {
       margin:0;
-      font-family:'Segoe UI', sans-serif;
+      font-family: Arial;
       overflow:hidden;
     }
 
-    /* ================= LOADER ================= */
-
-    #loader{
+    /* LOADER */
+    #loader {
       position:fixed;
       width:100%;
       height:100vh;
-      background:url('https://images.unsplash.com/photo-1498837167922-ddd27525d352') center/cover no-repeat;
+      background:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061') center/cover no-repeat;
       display:flex;
       justify-content:center;
       align-items:center;
-      z-index:9999;
     }
 
-    #loader::before{
-      content:"";
-      position:absolute;
-      width:110%;
-      height:110%;
-      background:inherit;
-      animation:zoom 6s ease forwards;
-    }
-
-    @keyframes zoom{
-      from{transform:scale(1);}
-      to{transform:scale(1.1);}
-    }
-
-    #loader::after{
+    /* Dark overlay */
+    #loader::after {
       content:"";
       position:absolute;
       width:100%;
       height:100%;
-      background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.85));
+      background:rgba(0,0,0,0.6);
     }
 
-    .card{
+    .loader-content {
       position:relative;
       z-index:2;
-      padding:40px 60px;
-      border-radius:20px;
-      backdrop-filter:blur(12px);
-      background:rgba(255,255,255,0.08);
-      border:1px solid rgba(255,255,255,0.15);
       text-align:center;
       color:white;
     }
 
-    .logo{
+    .logo {
       font-size:42px;
-      letter-spacing:8px;
-      font-weight:600;
-    }
-
-    .tagline{
-      font-size:13px;
-      opacity:0.7;
-      margin:10px 0;
-    }
-
-    .loading{
-      font-size:12px;
-      opacity:0.6;
-    }
-
-    .dots::after{
-      content:'';
-      animation:dots 1.5s steps(4,end) infinite;
-    }
-
-    @keyframes dots{
-      0%{content:'';}
-      25%{content:'.';}
-      50%{content:'..';}
-      75%{content:'...';}
-      100%{content:'';}
-    }
-
-    /* ================= NAV ================= */
-
-    .nav{
-      position:fixed;
-      top:0;
-      width:100%;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding:15px 20px;
-      z-index:1000;
-      color:white;
-    }
-
-    .logo-small{
-      font-weight:600;
+      font-weight:bold;
       letter-spacing:2px;
+      margin-bottom:10px;
+      animation: fadeIn 1.5s ease-in-out;
     }
 
-    .hamburger{
-      font-size:26px;
-      cursor:pointer;
+    .text {
+      font-size:16px;
+      opacity:0.8;
     }
 
-    /* ================= MENU ================= */
-
-    .menu{
-      position:fixed;
-      top:0;
-      left:0;
-      width:100%;
-      height:100vh;
-      background:rgba(0,0,0,0.92);
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      align-items:center;
-      gap:25px;
-      opacity:0;
-      pointer-events:none;
-      transition:0.4s ease;
-      z-index:999;
+    /* Loading dots */
+    .dots::after {
+      content: '';
+      animation: dots 1.5s steps(4, end) infinite;
     }
 
-    .menu a{
-      color:white;
-      text-decoration:none;
-      font-size:20px;
-      letter-spacing:2px;
+    @keyframes dots {
+      0% { content: ''; }
+      25% { content: '.'; }
+      50% { content: '..'; }
+      75% { content: '...'; }
+      100% { content: ''; }
     }
 
-    /* ================= HOME ================= */
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(10px);}
+      to {opacity:1; transform:translateY(0);}
+    }
 
-    #content{
+    /* MAIN CONTENT */
+    #content {
       display:none;
+      padding:50px;
       text-align:center;
-      padding-top:120px;
-    }
-
-    .hero h1{
-      font-size:50px;
-      letter-spacing:5px;
-    }
-
-    .hero p{
-      opacity:0.6;
-    }
-
-    .buttons button{
-      padding:10px 15px;
-      margin:5px;
-      border:none;
-      cursor:pointer;
-    }
-
-    .primary{
-      background:#27ae60;
-      color:white;
     }
 
   </style>
@@ -172,68 +81,32 @@
 
 <body>
 
-<!-- NAV -->
-<div class="nav">
-  <div class="logo-small">Diet Point</div>
-  <div class="hamburger" onclick="toggleMenu()">☰</div>
-</div>
-
-<!-- MENU -->
-<div id="menu" class="menu">
-  <a href="#">Home</a>
-  <a href="#">Menu</a>
-  <a href="#">Meal Plans</a>
-  <a href="#">About Us</a>
-  <a href="#">Contact Us</a>
-  <a href="#">Loyalty Campaigns</a>
-</div>
-
-<!-- LOADER -->
 <div id="loader">
-  <div class="card">
-    <div class="logo">DIET POINT</div>
-    <div class="tagline">TASTE & HEALTHY BLEND</div>
-    <div class="loading">Preparing your meals<span class="dots"></span></div>
-  </div>
-</div>
-
-<!-- HOME -->
-<div id="content">
-
-  <div class="hero">
-    <h1>Diet Point</h1>
-    <p>Fresh Healthy Meals Delivered Daily</p>
-
-    <div class="buttons">
-      <button>Weight Loss</button>
-      <button>Muscle Gain</button>
-       <button>Everyday Balance</button>
-      <button class="primary">Order Now</button>
+  <div class="loader-content">
+    <div class="logo">Diet Point</div>
+    <div class="text">
+      Preparing your healthy meals<span class="dots"></span>
     </div>
   </div>
+</div>
 
+<div id="content">
+  <h1>Welcome to Diet Point</h1>
+  <p>Taste & Healthy Blend</p>
 </div>
 
 <script>
+  setTimeout(function(){
+    document.getElementById("loader").style.opacity = "0";
+    document.getElementById("loader").style.transition = "0.5s";
 
-function toggleMenu(){
-  let menu = document.getElementById("menu");
+    setTimeout(function(){
+      document.getElementById("loader").style.display = "none";
+      document.getElementById("content").style.display = "block";
+      document.body.style.overflow = "auto";
+    }, 500);
 
-  if(menu.style.opacity === "1"){
-    menu.style.opacity = "0";
-    menu.style.pointerEvents = "none";
-  } else {
-    menu.style.opacity = "1";
-    menu.style.pointerEvents = "all";
-  }
-}
-
-setTimeout(function(){
-  document.getElementById("loader").style.display="none";
-  document.getElementById("content").style.display="block";
-  document.body.style.overflow="auto";
-},3000);
-
+  }, 2500);
 </script>
 
 </body>
